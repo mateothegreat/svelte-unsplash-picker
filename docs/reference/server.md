@@ -58,7 +58,7 @@ The order is visible from outside. With the access key unset, a request that
 is also invalid gets the configuration error, because step 1 returns first:
 
 ```sh
-curl "http://localhost:5175/api/unsplash/search?query=cats&page=two"
+curl "http://localhost:5173/api/unsplash/search?query=cats&page=two"
 ```
 
 ```json
@@ -181,10 +181,10 @@ From `@mateothegreat/svelte-unsplash-picker/unsplash/json`:
 **`URL.parse is not a function`.** The helpers call the static `URL.parse()`.
 Node added it in 22.1.0. Run the endpoints on a runtime that has it.
 
-**`misconfigured` in production although `.env` is correct.** You called
-`readConfig()` with no argument, which reads `process.env`. Your platform may
-not populate it. Pass the platform's environment object, for example `env`
-from `$env/dynamic/private` in SvelteKit.
+**`misconfigured` although `.env` is correct.** You called `readConfig()`
+with no argument, which reads `process.env`. Vite loads `.env` into
+SvelteKit's `$env` modules, not into `process.env`. Pass `env` from
+`$env/dynamic/private`.
 
 **A permission error reaches the browser as status `502`.** `errorResponse`
 maps `unauthorized` and `forbidden` to `502`, because they describe your

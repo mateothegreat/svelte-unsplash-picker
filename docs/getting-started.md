@@ -138,7 +138,12 @@ Put this in `src/routes/+page.svelte`:
 <button onclick={chooseCover}>Choose a cover photo</button>
 
 {#if cover}
-  <img src={cover.urls.regular} alt={cover.alt} width={cover.width} height={cover.height} />
+  <img
+    src={cover.urls.regular}
+    alt={cover.alt}
+    width={cover.width}
+    height={cover.height}
+    style="max-width: 100%; height: auto" />
   <p>
     Photo by <a href={cover.author.profileUrl}>{cover.author.name}</a> on
     <a href={cover.unsplashUrl}>Unsplash</a>
