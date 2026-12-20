@@ -4,4 +4,4 @@ allowBuilds:
   core-js: true
   fsevents: true
 minimumReleaseAgeExclude:
-  - '@mateothegreat/svelte5-modal-manager@0.8.5'
+  - "@mateothegreat/svelte5-modal-manager@0.8.5"

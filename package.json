@@ -1,6 +1,6 @@
 {
   "name": "@mateothegreat/svelte-unsplash-picker",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -8,11 +8,6 @@
       "types": "./dist/index.d.ts",
       "svelte": "./dist/index.js",
       "default": "./dist/index.js"
-    },
-    "./unsplash-picker.svelte": {
-      "types": "./dist/unsplash-picker.svelte.d.ts",
-      "svelte": "./dist/unsplash-picker.svelte",
-      "default": "./dist/unsplash-picker.svelte"
     },
     "./*": {
       "types": "./dist/*.d.ts",

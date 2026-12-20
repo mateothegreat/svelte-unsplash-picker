@@ -57,13 +57,26 @@ export const GET: RequestHandler = async ({ url, fetch }) => {
   const params = parseSearchParams(url.searchParams);
   if ("error" in params) return errorResponse(params.error);
 
-  const upstream = await fetchUnsplash(fetch, buildSearchUrl(params.data), config.data.accessKey);
+  const upstream = await fetchUnsplash(
+    fetch,
+    buildSearchUrl(params.data),
+    config.data.accessKey
+  );
   if ("error" in upstream) return errorResponse(upstream.error);
 
   const body = await readJson(upstream.data);
   const rateLimit = readRateLimit(upstream.data.headers);
-  const result = mapSearchResponse(body, params.data.page, rateLimit, config.data.appName);
-  if (!result) return errorResponse({ code: "upstream_error", message: "Unsplash sent an unexpected response." });
+  const result = mapSearchResponse(
+    body,
+    params.data.page,
+    rateLimit,
+    config.data.appName
+  );
+  if (!result)
+    return errorResponse({
+      code: "upstream_error",
+      message: "Unsplash sent an unexpected response."
+    });
 
   return json(result, { headers: { "cache-control": "private, max-age=60" } });
 };
@@ -94,11 +107,18 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
   const location = await parseTrackRequest(request);
   if ("error" in location) return errorResponse(location.error);
 
-  const upstream = await fetchUnsplash(fetch, location.data, config.data.accessKey);
+  const upstream = await fetchUnsplash(
+    fetch,
+    location.data,
+    config.data.accessKey
+  );
   if ("error" in upstream) return errorResponse(upstream.error);
   await discardBody(upstream.data);
 
-  return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+  return new Response(null, {
+    status: 204,
+    headers: { "cache-control": "no-store" }
+  });
 };
 ```
 
@@ -125,7 +145,10 @@ Put this in `src/routes/+page.svelte`:
 
 ```svelte
 <script lang="ts">
-  import { pickUnsplashImage, type UnsplashPick } from "@mateothegreat/svelte-unsplash-picker";
+  import {
+    pickUnsplashImage,
+    type UnsplashPick
+  } from "@mateothegreat/svelte-unsplash-picker";
 
   let cover = $state.raw<UnsplashPick | null>(null);
 
@@ -193,18 +216,15 @@ git clone https://github.com/mateothegreat/svelte-unsplash-picker.git
 cd svelte-unsplash-picker
 pnpm install
 printf 'UNSPLASH_ACCESS_KEY=your-access-key\nUNSPLASH_APP_NAME=acme-blog\n' > demo/.env
-cd demo
-npm install
-npm run dev
+pnpm dev
 ```
 
 The demo serves on `http://localhost:5175`. `demo/.env` is ignored by git.
 
-The two installs are separate on purpose. `demo/` is not a pnpm workspace
-package, so the root `pnpm install` does not install it. With pnpm 12.3.4,
-`pnpm install` inside `demo/` of a fresh copy left `svelte-kit` missing.
-`npm install` inside `demo/` worked: `npm run check` and `npm test` passed, and
-the dev server answered on both endpoints.
+`demo/` is a pnpm workspace package, so the one `pnpm install` at the root
+installs both. `pnpm dev` at the root runs the demo's dev server. Checked in a
+fresh copy with pnpm 12.3.4: `pnpm check` and `pnpm test` inside `demo/`
+passed, and the dev server answered on both endpoints.
 
 ## Next steps
 
