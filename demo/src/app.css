@@ -1,40 +1,148 @@
 @import "tailwindcss";
 @source "../../src/lib";
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --demo-bg: #f8fafc;
+  --demo-surface: #ffffff;
+  --demo-surface-2: #f1f5f9;
+  --demo-border: #e2e8f0;
+  --demo-grid: rgb(15 23 42 / 0.055);
+  --demo-glow: rgb(29 78 216 / 0.12);
+  --demo-text: #0f172a;
+  --demo-muted: #475569;
+  --demo-accent: #1d4ed8;
+  --demo-accent-hover: #1e40af;
+  --demo-accent-fg: #ffffff;
+  --demo-link: #1d4ed8;
+  --demo-link-hover: #1e40af;
 
   --unsplash-picker-bg: #ffffff;
   --unsplash-picker-control-height: 2.75rem;
   --unsplash-picker-control-font-size: 0.9375rem;
-  --unsplash-picker-title-color: #111827;
-  --unsplash-picker-text-color: #111827;
+  --unsplash-picker-control-border: #cbd5e1;
+  --unsplash-picker-title-color: #0f172a;
+  --unsplash-picker-text-color: #1e293b;
   --unsplash-picker-font-family: system-ui, sans-serif;
-  --unsplash-picker-close-color: currentColor;
+  --unsplash-picker-close-color: #475569;
+  --unsplash-picker-ring-color: #1d4ed8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --demo-bg: #07090e;
+  --demo-surface: #0f131b;
+  --demo-surface-2: #161c27;
+  --demo-border: #232c3d;
+  --demo-grid: rgb(148 163 184 / 0.07);
+  --demo-glow: rgb(59 130 246 / 0.18);
+  --demo-text: #f8fafc;
+  --demo-muted: #94a3b8;
+  --demo-accent: #3b82f6;
+  --demo-accent-hover: #2563eb;
+  --demo-accent-fg: #ffffff;
+  --demo-link: #60a5fa;
+  --demo-link-hover: #93c5fd;
+
+  --unsplash-picker-bg: #0f131b;
+  --unsplash-picker-control-height: 2.75rem;
+  --unsplash-picker-control-font-size: 0.9375rem;
+  --unsplash-picker-control-border: #334155;
+  --unsplash-picker-title-color: #f8fafc;
+  --unsplash-picker-text-color: #e2e8f0;
+  --unsplash-picker-font-family: system-ui, sans-serif;
+  --unsplash-picker-close-color: #94a3b8;
+  --unsplash-picker-ring-color: #3b82f6;
+}
+
+:root[data-theme="neutral"] {
+  color-scheme: light;
+  --demo-bg: #efede8;
+  --demo-surface: #f7f6f2;
+  --demo-surface-2: #e7e4dc;
+  --demo-border: #d6d1c6;
+  --demo-grid: rgb(41 37 36 / 0.06);
+  --demo-glow: rgb(120 113 108 / 0.16);
+  --demo-text: #1c1917;
+  --demo-muted: #57534e;
+  --demo-accent: #292524;
+  --demo-accent-hover: #1c1917;
+  --demo-accent-fg: #fafaf9;
+  --demo-link: #44403c;
+  --demo-link-hover: #1c1917;
+
+  --unsplash-picker-bg: #f7f6f2;
+  --unsplash-picker-control-height: 2.75rem;
+  --unsplash-picker-control-font-size: 0.9375rem;
+  --unsplash-picker-control-border: #c7c1b5;
+  --unsplash-picker-title-color: #1c1917;
+  --unsplash-picker-text-color: #44403c;
+  --unsplash-picker-font-family: system-ui, sans-serif;
+  --unsplash-picker-close-color: #57534e;
+  --unsplash-picker-ring-color: #57534e;
+}
+
+:root[data-theme="indigo"] {
+  color-scheme: dark;
+  --demo-bg: #0c0a24;
+  --demo-surface: #151238;
+  --demo-surface-2: #1e1a4d;
+  --demo-border: #312e81;
+  --demo-grid: rgb(129 140 248 / 0.11);
+  --demo-glow: rgb(99 102 241 / 0.28);
+  --demo-text: #eef2ff;
+  --demo-muted: #a5b4fc;
+  --demo-accent: #6366f1;
+  --demo-accent-hover: #818cf8;
+  --demo-accent-fg: #ffffff;
+  --demo-link: #818cf8;
+  --demo-link-hover: #c7d2fe;
+
+  --unsplash-picker-bg: #151238;
+  --unsplash-picker-control-height: 2.75rem;
+  --unsplash-picker-control-font-size: 0.9375rem;
+  --unsplash-picker-control-border: #4338ca;
+  --unsplash-picker-title-color: #eef2ff;
+  --unsplash-picker-text-color: #e0e7ff;
+  --unsplash-picker-font-family: system-ui, sans-serif;
+  --unsplash-picker-close-color: #a5b4fc;
+  --unsplash-picker-ring-color: #818cf8;
+}
+
+:root[data-theme="pink"] {
+  color-scheme: light;
+  --demo-bg: #fdf2f8;
+  --demo-surface: #fff7fb;
+  --demo-surface-2: #fce7f3;
+  --demo-border: #fbcfe8;
+  --demo-grid: rgb(219 39 119 / 0.07);
+  --demo-glow: rgb(244 114 182 / 0.22);
+  --demo-text: #500724;
+  --demo-muted: #9d174d;
+  --demo-accent: #db2777;
+  --demo-accent-hover: #be185d;
+  --demo-accent-fg: #ffffff;
+  --demo-link: #db2777;
+  --demo-link-hover: #9d174d;
+
+  --unsplash-picker-bg: #fff7fb;
+  --unsplash-picker-control-height: 2.75rem;
+  --unsplash-picker-control-font-size: 0.9375rem;
+  --unsplash-picker-control-border: #f9a8d4;
+  --unsplash-picker-title-color: #500724;
+  --unsplash-picker-text-color: #831843;
+  --unsplash-picker-font-family: system-ui, sans-serif;
+  --unsplash-picker-close-color: #9d174d;
+  --unsplash-picker-ring-color: #ec4899;
+}
+
+@layer base {
+  body {
+    background-color: var(--demo-bg);
+    color: var(--demo-text);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
 }

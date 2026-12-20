@@ -261,33 +261,38 @@
 {#snippet credit(photo: UnsplashPhoto, focusable: boolean)}
   Photo by
   <a
-    class="text-inherit underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+    class="text-inherit underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--unsplash-picker-ring-color,#1d4ed8)"
     href={photo.author.profileUrl}
     target="_blank"
     rel="external noopener"
-    tabindex={focusable ? undefined : -1}>{photo.author.name}</a>
+    tabindex={focusable ? undefined : -1}>
+    {photo.author.name}
+  </a>
   on
   <a
-    class="text-inherit underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+    class="text-inherit underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--unsplash-picker-ring-color,#1d4ed8)"
     href={photo.unsplashUrl}
     target="_blank"
     rel="external noopener"
-    tabindex={focusable ? undefined : -1}>Unsplash</a>
+    tabindex={focusable ? undefined : -1}>
+    Unsplash
+  </a>
 {/snippet}
 
 <div
-  class="flex min-w-0 flex-1 flex-col bg-[var(--unsplash-picker-bg,#ffffff)] [font-family:var(--unsplash-picker-font-family,system-ui,sans-serif)] text-[0.9375rem] leading-normal text-[color:var(--unsplash-picker-text-color,#111827)]"
+  class="flex min-w-0 flex-1 flex-col bg-(--unsplash-picker-bg,#ffffff) [font-family:var(--unsplash-picker-font-family,system-ui,sans-serif)] text-[0.9375rem] leading-normal text-(--unsplash-picker-text-color,#111827)"
   bind:this={root}>
-  <header class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-3 border-b border-gray-200 px-5 py-4">
+  <header
+    class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-3 border-b border-(--unsplash-picker-control-border,#e5e7eb) px-5 py-4">
     <div>
-      <h2 id={props.titleId} class="m-0 text-lg font-semibold text-[color:var(--unsplash-picker-title-color,#111827)]">
+      <h2 id={props.titleId} class="m-0 text-lg font-semibold text-(--unsplash-picker-title-color,#111827)">
         Choose a photo
       </h2>
       <p id={props.descriptionId} class="m-0 text-sm opacity-75">Search free photos from Unsplash.</p>
     </div>
     <button
       type="button"
-      class="grid size-11 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-[color:var(--unsplash-picker-close-color,currentColor)] hover:bg-gray-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+      class="grid size-11 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-(--unsplash-picker-close-color,currentColor) hover:bg-current/10 focus-visible:ring-3 focus-visible:ring-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:outline-none"
       aria-label="Close"
       onclick={() => instance.close()}>
       <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
@@ -298,7 +303,7 @@
       <label class="sr-only" for="{uid}-query">Search photos</label>
       <Input
         id="{uid}-query"
-        class="h-[var(--unsplash-picker-control-height,2.75rem)] min-w-0 flex-1 rounded-lg bg-[var(--unsplash-picker-bg,#ffffff)] px-3 text-[length:var(--unsplash-picker-control-font-size,0.9375rem)] text-[color:var(--unsplash-picker-text-color,#111827)] md:text-[length:var(--unsplash-picker-control-font-size,0.9375rem)]"
+        class="h-(--unsplash-picker-control-height,2.75rem) min-w-0 flex-1 rounded-lg border-(--unsplash-picker-control-border,#d1d5db) bg-(--unsplash-picker-bg,#ffffff) px-3 text-(length:--unsplash-picker-control-font-size,0.9375rem) text-(--unsplash-picker-text-color,#111827) focus:border-(--unsplash-picker-ring-color,#1d4ed8) focus:ring-3 focus:ring-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:border-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:ring-3 focus-visible:ring-(--unsplash-picker-ring-color,#1d4ed8) md:text-(length:--unsplash-picker-control-font-size,0.9375rem)"
         type="search"
         placeholder="Search photos"
         maxlength={100}
@@ -313,17 +318,17 @@
         <Select.Trigger
           id="{uid}-orientation"
           aria-label="Orientation"
-          class="h-[var(--unsplash-picker-control-height,2.75rem)] min-w-40 rounded-lg bg-[var(--unsplash-picker-bg,#ffffff)] px-3 text-[length:var(--unsplash-picker-control-font-size,0.9375rem)] text-[color:var(--unsplash-picker-text-color,#111827)] data-[size=default]:h-[var(--unsplash-picker-control-height,2.75rem)]">
+          class="h-(--unsplash-picker-control-height,2.75rem) min-w-40 rounded-lg border-(--unsplash-picker-control-border,#d1d5db) bg-(--unsplash-picker-bg,#ffffff) px-3 text-(length:--unsplash-picker-control-font-size,0.9375rem) text-(--unsplash-picker-text-color,#111827) focus:border-(--unsplash-picker-ring-color,#1d4ed8) focus:ring-3 focus:ring-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:border-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:ring-3 focus-visible:ring-(--unsplash-picker-ring-color,#1d4ed8) data-[size=default]:h-(--unsplash-picker-control-height,2.75rem) data-[state=open]:border-(--unsplash-picker-ring-color,#1d4ed8) data-[state=open]:ring-3 data-[state=open]:ring-(--unsplash-picker-ring-color,#1d4ed8)">
           <Select.Value placeholder="Any orientation" />
         </Select.Trigger>
         <Select.Content
-          class="z-[10000] bg-[var(--unsplash-picker-bg,#ffffff)] [font-family:var(--unsplash-picker-font-family,system-ui,sans-serif)] text-[color:var(--unsplash-picker-text-color,#111827)]">
+          class="z-10000 border border-(--unsplash-picker-control-border,#d1d5db) bg-(--unsplash-picker-bg,#ffffff) [font-family:var(--unsplash-picker-font-family,system-ui,sans-serif)] text-(--unsplash-picker-text-color,#111827) ring-0">
           <Select.Group>
             {#each ORIENTATIONS as item (item.value)}
               <Select.Item
                 value={item.value}
                 label={item.label}
-                class="text-[length:var(--unsplash-picker-control-font-size,0.9375rem)]">
+                class="text-(length:--unsplash-picker-control-font-size,0.9375rem) data-highlighted:bg-current/10">
                 {item.label}
               </Select.Item>
             {/each}
@@ -347,7 +352,7 @@
           {#if !FINAL_ERRORS.includes(error.code)}
             <button
               type="button"
-              class="min-h-11 cursor-pointer rounded-lg border border-gray-500 bg-[var(--unsplash-picker-bg,#ffffff)] px-4 text-[length:var(--unsplash-picker-control-font-size,0.9375rem)] font-semibold text-[color:var(--unsplash-picker-text-color,#111827)] hover:bg-gray-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              class="min-h-11 cursor-pointer rounded-lg border border-(--unsplash-picker-control-border,#d1d5db) bg-(--unsplash-picker-bg,#ffffff) px-4 text-(length:--unsplash-picker-control-font-size,0.9375rem) font-semibold text-(--unsplash-picker-text-color,#111827) hover:border-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:ring-3 focus-visible:ring-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:outline-none"
               onclick={retry}>
               Try again
             </button>
@@ -359,8 +364,8 @@
           aria-hidden="true">
           {#each SKELETONS as skeleton (skeleton)}
             <li>
-              <div class="animate-pulse rounded-lg bg-gray-200 motion-reduce:animate-none {tileRatioClass}"></div>
-              <div class="mt-2.5 h-3 w-[70%] animate-pulse rounded bg-gray-200 motion-reduce:animate-none"></div>
+              <div class="animate-pulse rounded-lg bg-current/10 motion-reduce:animate-none {tileRatioClass}"></div>
+              <div class="mt-2.5 h-3 w-[70%] animate-pulse rounded bg-current/10 motion-reduce:animate-none"></div>
             </li>
           {/each}
         </ul>
@@ -378,7 +383,7 @@
             <li>
               <button
                 type="button"
-                class="block w-full cursor-pointer overflow-hidden rounded-lg border-0 p-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-[pressed=true]:shadow-[0_0_0_3px_var(--unsplash-picker-bg,#ffffff),0_0_0_6px_#1d4ed8] {tileRatioClass}"
+                class="block w-full cursor-pointer overflow-hidden rounded-lg border-0 p-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--unsplash-picker-ring-color,#1d4ed8) aria-pressed:shadow-[0_0_0_3px_var(--unsplash-picker-bg,#ffffff),0_0_0_6px_var(--unsplash-picker-ring-color,#1d4ed8)] {tileRatioClass}"
                 data-index={index}
                 tabindex={index === activeIndex ? 0 : -1}
                 aria-pressed={selected?.id === photo.id}
@@ -396,7 +401,7 @@
                   loading="lazy"
                   decoding="async" />
               </button>
-              <p class="mt-1.5 text-[0.8125rem] break-words opacity-75">{@render credit(photo, false)}</p>
+              <p class="mt-1.5 text-[0.8125rem] wrap-break-word opacity-75">{@render credit(photo, false)}</p>
             </li>
           {/each}
         </ul>
@@ -407,7 +412,7 @@
             {/if}
             <button
               type="button"
-              class="min-h-11 cursor-pointer rounded-lg border border-gray-500 bg-[var(--unsplash-picker-bg,#ffffff)] px-4 text-[length:var(--unsplash-picker-control-font-size,0.9375rem)] font-semibold text-[color:var(--unsplash-picker-text-color,#111827)] hover:bg-gray-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-disabled:cursor-progress aria-disabled:opacity-70"
+              class="min-h-11 cursor-pointer rounded-lg border border-(--unsplash-picker-control-border,#d1d5db) bg-(--unsplash-picker-bg,#ffffff) px-4 text-(length:--unsplash-picker-control-font-size,0.9375rem) font-semibold text-(--unsplash-picker-text-color,#111827) hover:border-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:ring-3 focus-visible:ring-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:outline-none aria-disabled:cursor-progress aria-disabled:opacity-70"
               aria-disabled={status === "loading"}
               bind:this={moreButton}
               onclick={loadMore}>
@@ -426,7 +431,7 @@
 
     {#if selected}
       <aside
-        class="flex max-h-[45%] flex-col gap-3 border-t border-gray-200 px-5 pt-3 pb-4 md:max-h-none md:w-88 md:overflow-y-auto md:border-t-0 md:border-l md:p-5"
+        class="flex max-h-[45%] flex-col gap-3 border-t border-(--unsplash-picker-control-border,#e5e7eb) px-5 pt-3 pb-4 md:max-h-none md:w-88 md:overflow-y-auto md:border-t-0 md:border-l md:p-5"
         aria-label="Selected photo">
         <img
           class="h-auto min-h-0 w-full flex-auto rounded-lg object-contain md:flex-initial"
@@ -438,11 +443,11 @@
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
           <button
             type="button"
-            class="min-h-11 cursor-pointer rounded-lg border-0 bg-blue-700 px-4 text-[length:var(--unsplash-picker-control-font-size,0.9375rem)] font-semibold text-white hover:bg-blue-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            class="min-h-11 cursor-pointer rounded-lg border-0 bg-(--unsplash-picker-ring-color,#1d4ed8) px-4 text-(length:--unsplash-picker-control-font-size,0.9375rem) font-semibold text-white hover:opacity-90 focus-visible:ring-3 focus-visible:ring-(--unsplash-picker-ring-color,#1d4ed8) focus-visible:ring-offset-2 focus-visible:ring-offset-(--unsplash-picker-bg,#ffffff) focus-visible:outline-none"
             onclick={confirmSelection}>
             Use this photo
           </button>
-          <p class="m-0 text-[0.8125rem] break-words opacity-75">{@render credit(selected, true)}</p>
+          <p class="m-0 text-[0.8125rem] wrap-break-word opacity-75">{@render credit(selected, true)}</p>
         </div>
       </aside>
     {/if}

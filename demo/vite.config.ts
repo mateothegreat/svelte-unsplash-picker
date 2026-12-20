@@ -28,6 +28,6 @@ export default defineConfig({
     }
   },
   ssr: {
-    noExternal: ["@mateothegreat/svelte5-modal-manager", "bits-ui", "@lucide/svelte"]
+    noExternal: ["@mateothegreat/svelte5-modal-manager", "bits-ui", "svelte-toolbelt", "runed", "@lucide/svelte"]
   }
 });
